@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@views": path.resolve(__dirname, "app/views"),
-      "@": path.resolve(__dirname, "app/frontend"),
+      "@javascript": path.resolve(__dirname, "app/frontend"),
     },
   },
   base: '/vite-dev',

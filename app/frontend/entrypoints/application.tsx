@@ -1,9 +1,9 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Application, VisitResponse } from '@thoughtbot/superglue';
-import { buildVisitAndRemote } from '@/application_visit';
-import { pageIdentifierToPageComponent } from '@/page_to_page_mapping';
-import { store } from '@/store'
+import { buildVisitAndRemote } from '@javascript/application_visit';
+import { pageIdentifierToPageComponent } from '@javascript/page_to_page_mapping';
+import { store } from '@javascript/store'
 
 declare global {
   interface Window { SUPERGLUE_INITIAL_PAGE_STATE: VisitResponse; }

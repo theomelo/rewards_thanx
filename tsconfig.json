@@ -15,7 +15,7 @@
     "noEmit": true,
     "baseUrl": ".", // Usually the root of your project
     "paths": {
-      "@javascript/*": ["app/javascript/*"],
+      "@javascript/*": ["app/frontend/*"],
       "@views/*": ["app/views/*"]
     },
     "types": ["node"]
@@ -23,5 +23,5 @@
   "include": [
     "app/javascript/**/*",
     "app/views/**/*"
-  ],
+  ]
 }

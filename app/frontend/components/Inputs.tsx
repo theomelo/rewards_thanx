@@ -8,7 +8,7 @@
  * these components to fit your design needs.
  */
 
-import React, { ReactNode, useContext, createContext, useMemo } from 'react'
+import React, { ReactNode, useContext, createContext, useMemo } from "react"
 import {
   CheckboxField as RailsCheckboxField,
   CollectionCheckboxesField as RailsCollectionCheckboxesField,
@@ -32,7 +32,7 @@ import {
   TextArea as RailsTextArea,
   ValidationErrors,
   SubmitProps as RailsSubmitButton,
-} from '@thoughtbot/candy_wrapper'
+} from "@thoughtbot/candy_wrapper"
 
 export const ValidationContext = createContext<ValidationErrors>({})
 
@@ -55,7 +55,7 @@ export const useErrorMessage = (errorKey?: string) => {
       ? validationError
       : [validationError]
 
-    return errorMessages.join(' ')
+    return errorMessages.join(" ")
   }, [errors, errorKey])
 }
 
@@ -76,7 +76,7 @@ export const Extras = (hiddenInputAttributes: ExtrasProps) => {
   return <>{hiddenInputs}</>
 }
 
-export interface FormProps<T = {}> {
+export interface FormProps<T = {object}> {
   extras: ExtrasProps
   inputs: T
   form: React.FormHTMLAttributes<HTMLFormElement>
@@ -210,7 +210,7 @@ export const CollectionCheckboxes = ({
   return (
     <>
       {includeHidden && (
-        <input type="hidden" name={name} defaultValue={''} autoComplete="off" />
+        <input type="hidden" name={name} defaultValue={""} autoComplete="off" />
       )}
       <label>{label}</label>
       {checkboxes}
@@ -252,7 +252,7 @@ export const CollectionRadioButtons = ({
   return (
     <>
       {includeHidden && (
-        <input type="hidden" name={name} defaultValue={''} autoComplete="off" />
+        <input type="hidden" name={name} defaultValue={""} autoComplete="off" />
       )}
       <label>{label}</label>
       {radioButtons}
@@ -470,7 +470,7 @@ export const Select = ({
   const addHidden = includeHidden && multiple
 
   const optionElements = options.map((item) => {
-    if ('options' in item) {
+    if ("options" in item) {
       return (
         <optgroup label={item.label} key={item.label}>
           {item.options.map((opt) => (
@@ -486,7 +486,7 @@ export const Select = ({
   return (
     <>
       {addHidden && (
-        <input type="hidden" name={name} value={''} autoComplete="off" />
+        <input type="hidden" name={name} value={""} autoComplete="off" />
       )}
       <FieldBase label={label} errorKey={errorKey} id={id}>
         <select name={name} id={id} multiple={multiple} {...rest}>
@@ -547,8 +547,8 @@ export const SubmitButton = ({
 }: SubmitButtonProps) => {
   return (
     <button {...rest} type="submit">
-      {' '}
-      {text}{' '}
+      {" "}
+      {text}{" "}
     </button>
   )
 }

@@ -27,13 +27,17 @@
 //   }
 // }
 // ```
-//
+
+interface PageModule {
+  default: React.ComponentType<string>;
+}
+
 const pageIdentifierToPageComponent = {}
-const pages = import.meta.glob('../views/**/**/*.tsx', {eager: true})
+const pages = import.meta.glob("../views/**/**/*.tsx", { eager: true }) as unknown as Record<string, PageModule>;
 
 for (const key in pages) {
-  if (pages.hasOwnProperty(key)) {
-    const identifier = key.replace("../views/", "").split('.')[0];
+  if (Object.prototype.hasOwnProperty.call(pages, key)) {
+    const identifier = key.replace("../views/", "").split(".")[0];
     pageIdentifierToPageComponent[identifier] = pages[key].default;
   }
 }

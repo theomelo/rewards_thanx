@@ -1,9 +1,9 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { Application, VisitResponse } from '@thoughtbot/superglue';
-import { buildVisitAndRemote } from '@javascript/application_visit';
-import { pageIdentifierToPageComponent } from '@javascript/page_to_page_mapping';
-import { store } from '@javascript/store'
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { Application, VisitResponse } from "@thoughtbot/superglue";
+import { buildVisitAndRemote } from "@javascript/application_visit";
+import { pageIdentifierToPageComponent } from "@javascript/page_to_page_mapping";
+import { store } from "@javascript/store"
 
 declare global {
   interface Window { SUPERGLUE_INITIAL_PAGE_STATE: VisitResponse; }
@@ -38,5 +38,5 @@ if (typeof window !== "undefined") {
   });
 }
 
-console.log('Vite ⚡️ Rails')
-console.log('Visit the guide for more information: ', 'https://vite-ruby.netlify.app/guide/rails')
+console.log("Vite ⚡️ Rails")
+console.log("Visit the guide for more information: ", "https://vite-ruby.netlify.app/guide/rails")

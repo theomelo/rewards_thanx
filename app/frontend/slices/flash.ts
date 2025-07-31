@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { saveResponse, beforeVisit } from "@thoughtbot/superglue";
+import { PayloadAction } from  "@reduxjs/toolkit";
 
-type FlashState = Record<string, any>
+type FlashState = Record<string, string>;
 
 const initialState: FlashState = {};
 
@@ -21,7 +22,8 @@ export const flashSlice = createSlice({
         ...state,
       };
     },
-    flash(state, { payload }) {
+    flash(state, action: PayloadAction<{ message: string; type: string }>) {
+      const { payload } = action;
       return {
         ...state,
         ...payload,

@@ -18,7 +18,7 @@ export const buildVisitAndRemote: BuildVisitAndRemote = (
   ref,
   store: SuperglueStore
 ) => {
-  const appRemote: ApplicationRemote = (path, { dataset, ...options }) => {
+  const appRemote: ApplicationRemote = (path, { _dataset, ...options }) => {
     /**
      * You can make use of `dataset` to add custom UJS options.
      * If you are implementing a progress bar, you can selectively
@@ -61,7 +61,7 @@ export const buildVisitAndRemote: BuildVisitAndRemote = (
          * This option overrides the `navigationAction` to allow a link click or
          * a form submission to replace history instead of the usual push.
          */
-        const navigatonAction = !!dataset?.sgReplace
+        const navigatonAction = dataset?.sgReplace
           ? "replace"
           : meta.navigationAction;
         ref.current?.navigateTo(meta.pageKey, {

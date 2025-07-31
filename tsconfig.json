@@ -18,10 +18,14 @@
       "@javascript/*": ["app/frontend/*"],
       "@views/*": ["app/views/*"]
     },
-    "types": ["node"]
+    "types": [
+      "node",
+      "vite/client"
+    ]
   },
   "include": [
-    "app/javascript/**/*",
-    "app/views/**/*"
+    "app/frontend/**/*",
+    "app/views/**/*",
+    "*.mts"
   ]
 }

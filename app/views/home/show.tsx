@@ -1,12 +1,12 @@
-import React from 'react'
-import { useContent } from '@thoughtbot/superglue';
+import React from "react"
+import { useContent } from "@thoughtbot/superglue";
 
 export default function HomeShow() {
   const {
     body,
     footer,
   } = useContent();
-  const { greet } = body;
+  const { greet } = body as { greet: string };
 
   return (
     <>

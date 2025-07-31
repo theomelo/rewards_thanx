@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
 import path from "path";
-import ViteRails from 'vite-plugin-rails';
+import ViteRails from "vite-plugin-rails";
 import TailwindCSS from "@tailwindcss/vite";
 
 export default defineConfig({
@@ -10,7 +10,7 @@ export default defineConfig({
       "@javascript": path.resolve(__dirname, "app/frontend"),
     },
   },
-  base: '/vite-dev',
+  base: "/vite-dev",
   server: {
     port: 3036,
     hmr: {

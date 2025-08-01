@@ -1,5 +1,4 @@
-json.body(defer: [:auto, placeholder: {greet: "Waiting..."}]) do
-  sleep 2
+json.body do
   json.greet "Hello world"
 end
 

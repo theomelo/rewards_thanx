@@ -1,5 +1,5 @@
 {
-  "name": "rails_react_superglue",
+  "name": "rewards_thanx",
   "dockerComposeFile": "compose.yaml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
@@ -12,7 +12,8 @@
   },
   "containerEnv": {
     "KAMAL_REGISTRY_PASSWORD": "$KAMAL_REGISTRY_PASSWORD",
-    "DB_HOST": "mysql"
+    "DB_HOST": "mysql",
+    "CHROME_URL": "http://chrome:4000"
   },
   "forwardPorts": [
     3000,
@@ -21,12 +22,16 @@
 
   "portsAttributes": {
     "3000": {
-      "label": "Rails App"
+      "label": "Rails App",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
     },
     "3036": {
-      "label": "Vite Client"
+      "label": "Vite Client",
+      "onAutoForward": "silent"
     }
   },
 
-  "postCreateCommand": "bin/setup --skip-server"
+  "postCreateCommand": "bin/setup --skip-server",
+  "runArgs": ["--shm-size=2g"]
 }

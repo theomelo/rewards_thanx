@@ -13,6 +13,7 @@ services:
       - 3036:3036
     depends_on:
       - mysql
+      - chrome
 
   mysql:
     image: mysql/mysql-server:8.0
@@ -24,6 +25,14 @@ services:
       - mysql-data:/var/lib/mysql
     networks:
       - default
+
+  chrome:
+    image: browserless/chrome:latest
+    restart: always
+    ports:
+      - 4000:4000
+    environment:
+      PORT: 4000
 
 volumes:
   mysql-data:

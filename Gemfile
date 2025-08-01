@@ -46,10 +46,15 @@ group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
 
+  gem "rubocop", "~> 1.78"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+  gem "rubocop-rspec", "~> 3.6", require: false
+  gem "rubocop-rspec_rails", "~> 2.31", require: false
 
   gem "rspec-rails", "~> 8.0"
+  gem "capybara", "~> 3.40"
+  gem "cuprite", "~> 0.17"
 end
 
 group :development do

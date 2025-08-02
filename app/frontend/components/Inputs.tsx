@@ -76,7 +76,7 @@ export const Extras = (hiddenInputAttributes: ExtrasProps) => {
   return <>{hiddenInputs}</>
 }
 
-export interface FormProps<T = {object}> {
+export interface FormProps<T = { object }> {
   extras: ExtrasProps
   inputs: T
   form: React.FormHTMLAttributes<HTMLFormElement>

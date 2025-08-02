@@ -18,7 +18,8 @@ export default defineConfig([
         "error",
         { "argsIgnorePattern": "^_"  }
       ],
-      "semi-style": ["error", "last"]
+      "semi-style": ["error", "last"],
+      "@stylistic/object-curly-spacing": ["error", "always", { "objectsInObjects": false }]
     },
     extends: ["js/recommended"],
     languageOptions: { globals: globals.browser }
@@ -42,6 +43,8 @@ export default defineConfig([
   },
   globalIgnores([
     ".yarn/*",
-    "./**/application_visit.ts"
+    "./**/application_visit.ts",
+    "app/assets/builds",
+    "public/**/*"
   ])
 ]);

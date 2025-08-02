@@ -7,7 +7,7 @@
     "config": "",
     "css": "app/frontend/stylesheets/application.tailwind.css",
     "baseColor": "neutral",
-    "cssVariables": true,
+    "cssVariables": false,
     "prefix": ""
   },
   "aliases": {

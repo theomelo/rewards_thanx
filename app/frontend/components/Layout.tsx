@@ -1,7 +1,7 @@
-import React, {ReactNode} from "react"
+import React, { ReactNode } from "react"
 import { useAppSelector } from "@javascript/store"
 
-export const Layout = ({children}: {children: ReactNode}) => {
+export const Layout = ({ children }: { children: ReactNode }) => {
   const flash = useAppSelector((state) => state.flash)
 
   return (

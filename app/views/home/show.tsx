@@ -1,17 +1,20 @@
-import React from "react"
+import React from "react";
 import { useContent } from "@thoughtbot/superglue";
+import {
+  PointsBalance,
+  Layout
+} from "@javascript/components";
+
+type HomeShowProps = {
+  userPoints: number
+}
 
 export default function HomeShow() {
-  const {
-    body,
-    footer,
-  } = useContent();
-  const { greet } = body as { greet: string };
+  const { userPoints } = useContent<HomeShowProps>();
 
   return (
-    <>
-      <h1>{ greet }</h1>
-      <span>{ footer }</span>
-    </>
+    <Layout>
+      <PointsBalance userPoints={userPoints} />
+    </Layout>
   )
 }

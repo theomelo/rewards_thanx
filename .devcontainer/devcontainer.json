@@ -10,6 +10,15 @@
     "ghcr.io/rails/devcontainer/features/mysql-client": {},
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "shopify.ruby-lsp",
+        "connorshea.vscode-ruby-test-adapter",
+        "vitest.explorer"
+      ]
+    }
+  },
   "containerEnv": {
     "KAMAL_REGISTRY_PASSWORD": "$KAMAL_REGISTRY_PASSWORD",
     "DB_HOST": "mysql",
@@ -19,7 +28,6 @@
     3000,
     3036
   ],
-
   "portsAttributes": {
     "3000": {
       "label": "Rails App",
@@ -31,7 +39,5 @@
       "onAutoForward": "silent"
     }
   },
-
-  "postCreateCommand": "bin/setup --skip-server",
-  "runArgs": ["--shm-size=2g"]
+  "postCreateCommand": "bin/setup --skip-server"
 }

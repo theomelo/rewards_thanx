@@ -16,7 +16,7 @@ export default defineConfig([
       "@stylistic/quotes": ["error", "double"],
       "@typescript-eslint/no-unused-vars": [
         "error",
-        { "argsIgnorePattern": "^_"  }
+        { "argsIgnorePattern": "^_" }
       ],
       "semi-style": ["error", "last"],
       "@stylistic/object-curly-spacing": ["error", "always", { "objectsInObjects": false }]
@@ -45,6 +45,7 @@ export default defineConfig([
     ".yarn/*",
     "./**/application_visit.ts",
     "app/assets/builds",
-    "public/**/*"
+    "public/**/*",
+    "app/frontend/spec/support/polyfill.ts",
   ])
 ]);

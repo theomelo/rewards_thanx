@@ -1,5 +1,1 @@
-json.body do
-  json.greet "Hello world"
-end
-
-json.footer "Made with tears"
+json.userPoints @userPoints

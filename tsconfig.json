@@ -15,17 +15,26 @@
     "noEmit": true,
     "baseUrl": ".", // Usually the root of your project
     "paths": {
-      "@javascript/*": ["app/frontend/*"],
-      "@views/*": ["app/views/*"]
+      "@javascript/*": [
+        "app/frontend/*"
+      ],
+      "@views/*": [
+        "app/views/*"
+      ]
     },
     "types": [
       "node",
-      "vite/client"
+      "vite/client",
+      "vitest/globals"
     ]
   },
   "include": [
     "app/frontend/**/*",
     "app/views/**/*",
-    "*.mts"
+    "*.mts",
+    "vitest.config.mts"
+  ],
+  "exclude": [
+    "app/frontend/spec/support/polyfill.ts"
   ]
 }

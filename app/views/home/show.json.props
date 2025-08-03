@@ -1,1 +1,2 @@
-json.userPoints @userPoints
+json.userPoints @points_balance
+json.rewards @rewards

@@ -16,7 +16,7 @@ export function PointsBalance({ userPoints }: PointsBalanceProps) {
             <Card>
                 <CardHeader>
                     <CardDescription>Points Balance</CardDescription>
-                    <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+                    <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl" data-testid="points-balance">
                         {userPoints}
                     </CardTitle>
                 </CardHeader>

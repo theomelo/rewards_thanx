@@ -71,7 +71,18 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
 
+  # Configure Capybara to use Cuprite for system tests
   config.prepend_before(:each, type: :system) do
     driven_by(:cuprite_clone)
+  end
+
+  # Include FactoryBot methods
+  config.include FactoryBot::Syntax::Methods
+end
+
+Shoulda::Matchers.configure do |config|
+  config.integrate do |with|
+    with.test_framework :rspec
+    with.library :rails
   end
 end

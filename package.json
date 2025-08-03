@@ -33,6 +33,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",
+    "@radix-ui/react-alert-dialog": "^1.1.14",
+    "@radix-ui/react-slot": "^1.2.3",
     "@reduxjs/toolkit": "^2.8.2",
     "@thoughtbot/superglue": "^1.0.2",
     "class-variance-authority": "^0.7.1",

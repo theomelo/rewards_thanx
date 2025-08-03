@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  helper_method :current_user
+
   # Enables Superglue rendering defaults for sensible view directories.
   #
   # without `use_jsx_rendering_defaults`:
@@ -28,4 +30,11 @@ class ApplicationController < ActionController::Base
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
+
+  def current_user
+    return @current_user if instance_variable_defined?(:@current_user)
+
+    # This would typically be replaced with real user authentication logic
+    @current_user = session[:user_id] ? User.find(session[:user_id]) : User.all.sample
+  end
 end

@@ -1,0 +1,18 @@
+require "rails_helper"
+
+describe User do
+  subject { build(:user) }
+
+  # Ensure the factory is valid
+  it { is_expected.to be_valid }
+
+  # Associations
+  it { is_expected.to have_many(:user_points_transactions).dependent(:destroy) }
+
+  # Validations
+  it { is_expected.to validate_presence_of(:name) }
+  it { is_expected.to validate_uniqueness_of(:email) }
+  it { is_expected.to validate_presence_of(:email) }
+  it { is_expected.to allow_value("test@example.com").for(:email) }
+  it { is_expected.not_to allow_value("invalid_email").for(:email) }
+end

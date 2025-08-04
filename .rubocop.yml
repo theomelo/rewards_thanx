@@ -9,10 +9,14 @@ AllCops:
   Include:
     - spec/**/*.rb
 
+RSpec/MultipleExpectations:
+  Max: 2
+
 Style/StringLiterals:
   Include:
     - spec/**/*.rb
 
 RSpec/ExampleLength:
   Exclude:
-    - spec/support/shared_example_for_immutable.rb
+    - spec/support/**/*.rb
+    - spec/system/**/*.rb

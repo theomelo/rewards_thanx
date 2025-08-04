@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe "When a User visits the dashboard" do
+describe "A User visiting their dashboard" do
   let!(:user) { create(:user) }
 
   it "sees their points balance" do

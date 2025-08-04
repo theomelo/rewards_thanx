@@ -1,5 +1,7 @@
 import React from "react";
 import { Reward } from "@javascript/types";
+import { Form } from "@javascript/components";
+
 import {
     Card,
     CardHeader,
@@ -26,12 +28,8 @@ type RewardCardProps = {
 
 export function RewardCard({ reward, userPoints }: RewardCardProps) {
     const canRedeem = userPoints >= reward.cost;
-
-    const handleRedeem = () => {
-        // Logic to handle the redeem action
-        console.log(`Redeeming ${reward.name} for ${reward.cost} points`);
-        // Trigger form submit here
-    }
+    const { redeemForm } = reward;
+    const { form, extras } = redeemForm;
 
     return (
         <Card className="max-w-[360px] min-w-[360px] max-h-[330px] m-2" data-testid="reward-card">
@@ -50,20 +48,25 @@ export function RewardCard({ reward, userPoints }: RewardCardProps) {
                             {canRedeem ? "Redeem" : "Not enough points"}
                         </AlertDialogTrigger>
                         <AlertDialogContent>
-                            <AlertDialogHeader>
-                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                    Are you sure you want to redeem {reward.name} for {reward.cost} points?
-                                </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={handleRedeem}>Continue</AlertDialogAction>
-                            </AlertDialogFooter>
+                            <Form {...form} extras={extras} data-sg-remote >
+                                <input type="hidden" value={reward.id} name="reward_id" />
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Are you sure you want to redeem {reward.name} for {reward.cost} points?
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction type="submit">Confirm</AlertDialogAction>
+                                </AlertDialogFooter>
+                            </Form>
+
                         </AlertDialogContent>
                     </AlertDialog>
                 </CardContent>
             </CardHeader>
         </Card>
+
     )
 }

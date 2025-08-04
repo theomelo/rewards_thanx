@@ -38,5 +38,7 @@ module SuperGlueTest
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    config.autoload_paths << "#{root}/app/services"
   end
 end

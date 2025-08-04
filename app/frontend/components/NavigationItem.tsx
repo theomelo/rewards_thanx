@@ -18,7 +18,7 @@ export function NavigationItem({ item }: SidebarItemProps) {
   const dataTestTitle = `navigation-menu__${item.title.toLowerCase()}`;
 
   return (
-    <SidebarMenuItem key={item.title} data-testId={dataTestTitle} >
+    <SidebarMenuItem key={item.title} data-testid={dataTestTitle} >
       <SidebarMenuButton
         asChild
         className="data-[slot=sidebar-menu-button]:!p-1.5"

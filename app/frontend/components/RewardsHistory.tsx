@@ -28,7 +28,7 @@ export function RewardsHistory({ rewards }: RewardsHistoryProps) {
         <TableBody>
           {rewards.map(reward => (
             <TableRow key={reward.id}>
-              <TableCell className="font-medium" data-testId="rewards-history__reward-name">{reward.name}</TableCell>
+              <TableCell className="font-medium" data-testid="rewards-history__reward-name">{reward.name}</TableCell>
               <TableCell>{reward.cost}</TableCell>
             </TableRow>
           ))}

@@ -20,7 +20,7 @@ export const navigationItems = [
   },
   {
     title: "History",
-    url: "/user_rewards_transaction",
+    url: "/user_rewards_transactions",
     icon: IconHistory
   }
 ];

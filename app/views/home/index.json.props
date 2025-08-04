@@ -1,3 +1,17 @@
 json.userName current_user.name
 json.userPoints @points_balance
-json.rewards @rewards
+json.rewards do
+  json.array! @rewards do |reward|
+    json.id reward.id
+    json.cost reward.cost
+    json.status reward.status
+    json.name reward.name    
+    json.description reward.description
+    json.redeemForm do
+      form_props(url: "/user_rewards_transactions", method: :post)
+    end
+  end
+end 
+
+
+

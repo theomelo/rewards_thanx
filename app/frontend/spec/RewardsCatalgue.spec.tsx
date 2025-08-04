@@ -6,7 +6,15 @@ import { Reward } from "@javascript/types";
 
 describe("RewardsCatalogue", () => {
     const mockRewards: Reward[] = [
-        { id: 1, name: "Reward 1", description: "Description 1", cost: 50, imageUrl: "https://example.com/image1.jpg", status: "available" },
+        {
+            id: 1,
+            name: "Reward 1",
+            description: "Description 1",
+            cost: 50,
+            status: "available",
+            imageUrl: "",
+            redeemForm: {} as any // eslint-disable-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any
+        },
     ];
 
     beforeEach(() => {

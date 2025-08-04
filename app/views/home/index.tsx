@@ -5,7 +5,7 @@ import { Reward } from "@javascript/types/reward";
 import {
   MainLayout,
   PointsBalance,
-  RewardsCatalogue
+  RewardsCatalogue,
 } from "@javascript/components";
 
 type HomeIndexProps = {

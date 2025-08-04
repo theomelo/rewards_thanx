@@ -11,5 +11,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
-  resources :user_rewards_transaction, only: :index
+  resources :user_rewards_transactions, only: [:index, :create] 
 end

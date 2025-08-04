@@ -49,9 +49,20 @@ created_rewards = Reward.create!([
   }
 ])
 
-create_inventory = created_rewards.map do |reward|
+# Add inventory
+created_rewards.map do |reward|
   RewardsInventory.create!(
     reward: reward,
     quantity: rand(1..10) # Random quantity between 1 and 10
+  )
+end
+
+# Add reward transactions
+created_users.map do |user|
+  reward = Reward.available.sample
+  UserRewardTransaction.create!(
+    user: user,
+    reward: reward,
+    amount: reward.cost
   )
 end

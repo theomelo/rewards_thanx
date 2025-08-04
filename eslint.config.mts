@@ -44,8 +44,9 @@ export default defineConfig([
   globalIgnores([
     ".yarn/*",
     "./**/application_visit.ts",
-    "app/assets/builds",
     "public/**/*",
-    "app/frontend/spec/support/polyfill.ts",
+    "app/assets/builds",
+    "app/frontend/components/ui/**/*",
+    "app/frontend/spec/support/polyfill.ts"
   ])
 ]);

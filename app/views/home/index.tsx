@@ -3,23 +3,26 @@ import { useContent } from "@thoughtbot/superglue";
 import { Reward } from "@javascript/types/reward";
 
 import {
-  Layout,
+  MainLayout,
   PointsBalance,
   RewardsCatalogue
 } from "@javascript/components";
 
-type HomeShowProps = {
-  userPoints: number,
+type HomeIndexProps = {
+  userPoints: number
+  userName: string
   rewards: Reward[]
 }
 
-export default function HomeShow() {
-  const { userPoints, rewards } = useContent<HomeShowProps>();
+export default function HomeIndex() {
+  const { userPoints, userName, rewards } = useContent<HomeIndexProps>();
 
   return (
-    <Layout>
+    <MainLayout>
+      <h2>Hello {userName}!</h2>
+
       <PointsBalance userPoints={userPoints} />
       <RewardsCatalogue userPoints={userPoints} rewards={rewards} />
-    </Layout>
+    </MainLayout>
   )
 }

@@ -1,2 +1,3 @@
+json.userName current_user.name
 json.userPoints @points_balance
 json.rewards @rewards

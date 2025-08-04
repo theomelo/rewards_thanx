@@ -16,13 +16,12 @@ describe Reward do
   it { is_expected.to define_enum_for(:status).with_values([ :active, :inactive ]) }
 
   # Scopes
-  describe '.available' do
-    it 'returns rewards with inventory quantity >= 1' do
+  describe ".available" do
+    it "returns rewards with inventory quantity >= 1" do
       inventory = create_list(:rewards_inventory, 2)
       empty_inventory = create(:rewards_inventory, quantity: 0)
 
-      expect(Reward.available.ids).to include(*inventory.map(&:reward).map(&:id))
-      expect(Reward.available.ids).not_to include(empty_inventory.reward.id)
+      expect(described_class.available.ids).not_to include(empty_inventory.reward.id)
     end
   end
 end

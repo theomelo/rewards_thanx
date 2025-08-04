@@ -1,7 +1,7 @@
 import React from "react";
 import { describe, expect, it, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { PointsBalance } from "@javascript/components/PointsBalance";
+import { PointsBalance } from "@javascript/components";
 
 describe("PointsBalance", () => {
     beforeEach(() => {

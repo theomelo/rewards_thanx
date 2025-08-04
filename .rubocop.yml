@@ -12,3 +12,7 @@ AllCops:
 Style/StringLiterals:
   Include:
     - spec/**/*.rb
+
+RSpec/ExampleLength:
+  Exclude:
+    - spec/support/shared_example_for_immutable.rb

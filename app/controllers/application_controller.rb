@@ -31,10 +31,15 @@ class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
+  # (1) This would typically be replaced with real user authentication logic
   def current_user
-    return @current_user if instance_variable_defined?(:@current_user)
-
-    # This would typically be replaced with real user authentication logic
-    @current_user = session[:user_id] ? User.find(session[:user_id]) : User.all.sample
+    return @current_user if defined?(@current_user) 
+    @current_user = session[:user_id] ? User.find(session[:user_id]) : set_user_session
+  end
+  # (2) This would typically be replaced with real user authentication logic
+  def set_user_session
+    user = User.all.sample
+    session[:user_id] = user.id
+    user
   end
 end

@@ -49,7 +49,7 @@ group :development, :test do
   gem "rubocop", "~> 1.79"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  gem "rubocop-rspec", "~> 3.6", require: false
+  gem "rubocop-rspec", "~> 3.7", require: false
   gem "rubocop-rspec_rails", "~> 2.31", require: false
 
   gem "rspec-rails", "~> 8.0"
